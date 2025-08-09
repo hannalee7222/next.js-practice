@@ -11,7 +11,7 @@ export default function Page() {
       <h2>모든 폴더와 파일 이름</h2>
       <ul>
         {files.map((name) => (
-          <li>{name}</li>
+          <li key={name}>{name}</li>
         ))}
       </ul>
     </div>

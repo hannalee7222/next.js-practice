@@ -1,7 +1,4 @@
-'use client';
-
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useMemo } from 'react';
+import ProductList from '@/components/products/List';
 
 const productsRawData = [
   { id: 1, label: 'Product-A' },
@@ -13,37 +10,12 @@ const productsRawData = [
 ];
 
 export default function ProductsPage() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-
-  const sort = searchParams.get('sort') || 'asc';
-
-  const sortedProducts = useMemo(() => {
-    const arr = [...productsRawData];
-    return arr.sort((a, b) => (sort === 'desc' ? b.id - a.id : a.id - b.id));
-  }, [sort]);
-
-  const handleSort = (sortOrder) => {
-    router.push(`/products?sort=${sortOrder}`);
-  };
-
-  const handleClick = (id) => {
-    router.push(`/products/${id}`);
-  };
   return (
     <div>
       <h2>상품 리스트</h2>
       <div>
-        <button onClick={() => handleSort('asc')}>ASC(오름차순)</button>
-        <button onClick={() => handleSort('desc')}>DESC(내림차순)</button>
+        <ProductList products={productsRawData} />
       </div>
-      <ul>
-        {sortedProducts.map((product) => (
-          <li key={product.id} onClick={() => handleClick(product.id)}>
-            {product.label}
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }
